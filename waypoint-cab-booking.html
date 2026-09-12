@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GMK Navagraha Travels — Call Taxi Kumbakonam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:#0F1115;
+    --ink-2:#14171F;
+    --surface:#181B23;
+    --surface-2:#1F232D;
+    --line:#2A2E38;
+    --line-soft:#22252F;
+    --paper:#EDEBE4;
+    --paper-dim:#A7A9B4;
+    --paper-dimmer:#71737E;
+    --amber:#FFB100;
+    --amber-dim:#4A3A12;
+    --go:#35D07F;
+    --go-dim:#123425;
+    --dest:#FF6B57;
+    --dest-dim:#3A1C17;
+    --danger:#FF6B57;
+    --radius-lg:28px;
+    --radius-md:14px;
+    --radius-sm:9px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+
+  /* ============ BACKDROP ============ */
+  .backdrop{
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .backdrop svg{position:absolute; width:100%; height:100%;}
+  .backdrop .dotgrid circle{fill:#262A34;}
+  .backdrop .route-line{
+    fill:none; stroke:#242833; stroke-width:2; stroke-dasharray:3 10; stroke-linecap:round;
+  }
+  .backdrop .glow{
+    position:absolute; width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,177,0,0.10), transparent 65%);
+    top:-220px; right:-180px; filter:blur(10px);
+  }
+  .backdrop .glow2{
+    position:absolute; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(53,208,127,0.08), transparent 65%);
+    bottom:-200px; left:-160px; filter:blur(10px);
+  }
+
+  /* ============ SHELL ============ */
+  .shell{
+    position:relative; z-index:1;
+    max-width:640px; margin:0 auto;
+    padding:36px 20px 80px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; margin-bottom:34px;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:10px;
+    background:linear-gradient(135deg, var(--amber), #ff8a3d);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{width:18px; height:18px;}
+  .brand-mark .brand-initial{
+    font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700;
+    color:#1A1200; letter-spacing:.01em;
+  }
+  .brand-name{font-weight:600; font-size:17px; letter-spacing:.01em;}
+  .brand-sub{color:var(--paper-dimmer); font-size:12.5px; margin-top:1px;}
+
+  .hero h1{
+    font-size:34px; line-height:1.15; font-weight:700; margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .hero p{
+    color:var(--paper-dim); font-size:15px; line-height:1.55; margin:0 0 32px;
+    max-width:46ch;
+  }
+
+  /* ============ ROUTE PROGRESS ============ */
+  .route-progress{
+    position:relative; margin:0 0 30px; padding:0 6px;
+  }
+  .route-progress .track{
+    position:relative; height:2px; background:var(--line);
+    border-radius:2px; margin:0 17px;
+  }
+  .route-progress .fill{
+    position:absolute; left:0; top:0; height:100%;
+    background:linear-gradient(90deg, var(--go), var(--amber));
+    border-radius:2px;
+    width:0%;
+    transition:width .55s var(--ease);
+  }
+  .route-progress .car{
+    position:absolute; top:50%; left:0%;
+    transform:translate(-50%,-50%);
+    width:30px; height:30px; border-radius:50%;
+    background:var(--ink); border:2px solid var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    transition:left .55s var(--ease);
+    z-index:2;
+  }
+  .route-progress .car svg{width:15px; height:15px; fill:var(--amber);}
+  .route-progress .stops{
+    display:flex; justify-content:space-between; margin-top:10px;
+  }
+  .route-progress .stop{
+    font-size:11px; color:var(--paper-dimmer); text-align:center; flex:1;
+    transition:color .3s;
+  }
+  .route-progress .stop.active{color:var(--paper); font-weight:600;}
+  .route-progress .stop.done{color:var(--go);}
+
+  /* ============ CARD ============ */
+  .wizard{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:30px 26px 26px;
+    overflow:hidden;
+  }
+  .wizard::before{
+    content:"";
+    position:absolute; left:0; top:26px; bottom:26px; width:1px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 13px);
+  }
+
+  .step{display:none;}
+  .step.active{display:block; animation:stepIn .42s var(--ease);}
+  @keyframes stepIn{
+    from{opacity:0; transform:translateX(14px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+  .step.back-anim.active{animation:stepInBack .42s var(--ease);}
+  @keyframes stepInBack{
+    from{opacity:0; transform:translateX(-14px);}
+    to{opacity:1; transform:translateX(0);}
+  }
+
+  .step-title{font-size:20px; font-weight:600; margin:0 0 4px;}
+  .step-hint{color:var(--paper-dimmer); font-size:13px; margin:0 0 22px;}
+
+  label.field-label{
+    display:block; font-size:12.5px; color:var(--paper-dim); margin:0 0 7px; font-weight:500;
+  }
+
+  /* ============ ROUTE INPUTS ============ */
+  .route-field{position:relative; margin-bottom:0;}
+  .pin{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:9px; height:9px; border-radius:50%;
+    box-shadow:0 0 0 4px transparent;
+  }
+  .pin.pickup{background:var(--go); box-shadow:0 0 0 4px var(--go-dim);}
+  .pin.dest{background:var(--dest); box-shadow:0 0 0 4px var(--dest-dim);}
+
+  .input, .select, textarea{
+    width:100%;
+    background:var(--surface-2);
+    border:1.5px solid var(--line);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    padding:14px 14px 14px 34px;
+    border-radius:var(--radius-md);
+    outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .input.no-pin{padding-left:14px;}
+  .input::placeholder{color:var(--paper-dimmer);}
+  .input:focus, .select:focus, textarea:focus{
+    border-color:var(--amber); background:#20242E;
+  }
+  .input.invalid, .select.invalid{
+    border-color:var(--dest);
+    animation:shake .32s;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-4px);}
+    75%{transform:translateX(4px);}
+  }
+
+  .route-connector{
+    display:flex; align-items:center; gap:12px; margin:12px 0;
+  }
+  .route-connector .dots{
+    flex:1; height:1px;
+    background:repeating-linear-gradient(to right, var(--line) 0 5px, transparent 5px 9px);
+    margin-left:19px;
+  }
+  .swap-btn{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--surface-2); border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0;
+    transition:transform .3s var(--ease), border-color .2s, background .2s;
+  }
+  .swap-btn:hover{border-color:var(--amber); background:#20242E;}
+  .swap-btn svg{width:16px; height:16px; stroke:var(--paper-dim); transition:transform .4s var(--ease);}
+  .swap-btn.spun svg{transform:rotate(180deg);}
+
+  .autocomplete{position:relative;}
+  .suggestions{
+    position:absolute; left:0; right:0; top:calc(100% + 6px);
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:var(--radius-md); overflow:hidden; z-index:20;
+    box-shadow:0 16px 32px rgba(0,0,0,.35);
+    display:none;
+    max-height:220px; overflow-y:auto;
+  }
+  .suggestions.open{display:block;}
+  .suggestion-item{
+    padding:11px 14px; font-size:13.5px; cursor:pointer;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--paper-dim);
+    transition:background .15s;
+  }
+  .suggestion-item:last-child{border-bottom:none;}
+  .suggestion-item:hover, .suggestion-item.hi{background:#262B36; color:var(--paper);}
+  .suggestion-item .place-main{color:var(--paper); font-weight:500;}
+  .suggestion-loading, .suggestion-empty{
+    padding:11px 14px; font-size:13px; color:var(--paper-dimmer);
+  }
+
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px;}
+
+  /* ============ VEHICLE CARDS ============ */
+  .option-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .veh-card{
+    background:var(--surface-2); border:1.5px solid var(--line);
+    border-radius:var(--radius-md); padding:16px 10px 13px;
+    text-align:center; cursor:pointer;
+    transition:border-color .2s var(--ease), transform .2s var(--ease), background .2s;
+  }
+  .veh-card:hover{transform:translateY(-2px);}
+  .veh-card.sel{border-color:var(--amber); background:#221D10;}
+  .veh-card svg{width:44px; height:26px; margin-bottom:9px; stroke:var(--paper-dim); transition:stroke .2s;}
+  .veh-card.sel svg{stroke:var(--amber);}
+  .veh-card .vname{font-size:13.5px; font-weight:600; display:block;}
+  .veh-card .vseats{font-size:11px; color:var(--paper-dimmer); display:block; margin-top:2px;}
+
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--surface-2); border:1.5px solid var(--line);
+    border-radius:var(--radius-md); padding:14px 16px; margin-top:16px;
+  }
+  .toggle-row .tlabel{font-size:14px; font-weight:500;}
+  .toggle-row .tsub{font-size:12px; color:var(--paper-dimmer); margin-top:2px;}
+  .switch{
+    position:relative; width:48px; height:27px; border-radius:20px;
+    background:var(--line); cursor:pointer; flex-shrink:0;
+    transition:background .25s;
+  }
+  .switch::after{
+    content:""; position:absolute; top:3px; left:3px;
+    width:21px; height:21px; border-radius:50%; background:var(--paper);
+    transition:transform .25s var(--ease);
+  }
+  .switch.on{background:var(--go);}
+  .switch.on::after{transform:translateX(21px);}
+
+  /* ============ PACKAGE CARDS ============ */
+  .pkg-list{display:flex; flex-direction:column; gap:10px;}
+  .pkg-card{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--surface-2); border:1.5px solid var(--line);
+    border-radius:var(--radius-md); padding:15px 16px; cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .pkg-card.sel{border-color:var(--amber); background:#221D10;}
+  .pkg-card .pname{font-size:14.5px; font-weight:600;}
+  .pkg-card .pdesc{font-size:12px; color:var(--paper-dimmer); margin-top:2px;}
+  .radio-dot{
+    width:19px; height:19px; border-radius:50%; border:1.5px solid var(--line);
+    flex-shrink:0; position:relative; transition:border-color .2s;
+  }
+  .pkg-card.sel .radio-dot, .veh-card.sel .radio-dot{border-color:var(--amber);}
+  .radio-dot::after{
+    content:""; position:absolute; inset:3.5px; border-radius:50%;
+    background:var(--amber); transform:scale(0); transition:transform .2s var(--ease);
+  }
+  .pkg-card.sel .radio-dot::after{transform:scale(1);}
+
+  .hours-input{
+    margin-top:14px; background:var(--surface-2); border:1.5px solid var(--line);
+    border-radius:var(--radius-md); padding:14px 16px;
+  }
+  .stepper{display:flex; align-items:center; gap:14px; margin-top:9px;}
+  .stepper button{
+    width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--paper); font-size:17px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s, transform .12s;
+  }
+  .stepper button:active{transform:scale(.92);}
+  .stepper button:hover{border-color:var(--amber);}
+  .stepper .sval{font-size:17px; font-weight:600; min-width:26px; text-align:center;}
+
+  /* ============ PASSENGER DETAILS ============ */
+  .person-row{
+    display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:center;
+    background:var(--surface-2); border:1px solid var(--line-soft); border-radius:var(--radius-sm);
+    padding:11px; margin-bottom:8px;
+  }
+  .child-row{
+    display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center;
+    background:var(--surface-2); border:1px solid var(--line-soft); border-radius:var(--radius-sm);
+    padding:11px; margin-bottom:8px;
+  }
+  .person-row .select, .person-row .input, .child-row .input{padding:9px 10px; font-size:13.5px; border-radius:8px;}
+  .row-tag{font-size:11.5px; color:var(--paper-dimmer); font-weight:600; width:20px;}
+  .remove-btn{
+    width:26px; height:26px; border-radius:7px; border:1px solid var(--line);
+    background:transparent; color:var(--paper-dimmer); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+    transition:border-color .2s, color .2s;
+  }
+  .remove-btn:hover{border-color:var(--dest); color:var(--dest);}
+  .add-link{
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--amber); font-size:13px; font-weight:600; cursor:pointer;
+    margin-top:2px; background:none; border:none; padding:6px 0; font-family:inherit;
+  }
+  .add-link svg{width:14px; height:14px;}
+
+  .section-block{margin-bottom:22px;}
+  .section-block:last-child{margin-bottom:0;}
+
+  /* ============ REVIEW ============ */
+  .review-group{
+    background:var(--surface-2); border:1px solid var(--line-soft);
+    border-radius:var(--radius-md); padding:16px; margin-bottom:12px;
+  }
+  .review-group h4{
+    margin:0 0 10px; font-size:12px; text-transform:none; color:var(--paper-dimmer);
+    font-weight:600; display:flex; justify-content:space-between; align-items:center;
+  }
+  .review-group h4 .edit{color:var(--amber); font-size:12px; cursor:pointer; font-weight:600;}
+  .review-line{display:flex; justify-content:space-between; font-size:13.5px; padding:5px 0; border-bottom:1px solid var(--line-soft);}
+  .review-line:last-child{border-bottom:none;}
+  .review-line span:first-child{color:var(--paper-dimmer);}
+  .review-line span:last-child{font-weight:500; text-align:right; max-width:60%;}
+
+  /* ============ NAV BUTTONS ============ */
+  .wizard-nav{display:flex; gap:10px; margin-top:26px;}
+  .btn{
+    flex:1; padding:15px 18px; border-radius:var(--radius-md); border:none;
+    font-family:'Inter',sans-serif; font-size:14.5px; font-weight:600; cursor:pointer;
+    transition:transform .15s var(--ease), box-shadow .2s, filter .2s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--amber), #ff8a3d); color:#1A1200;
+    box-shadow:0 10px 24px rgba(255,177,0,.18);
+  }
+  .btn-primary:hover{filter:brightness(1.06); box-shadow:0 12px 28px rgba(255,177,0,.26);}
+  .btn-ghost{
+    background:transparent; border:1.5px solid var(--line); color:var(--paper-dim);
+    flex:0 0 110px;
+  }
+  .btn-ghost:hover{border-color:var(--paper-dimmer);}
+  .btn-wa{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    background:linear-gradient(135deg,#25D366,#128C7E); color:#08170F;
+  }
+  .btn-wa svg{width:18px; height:18px; fill:#08170F;}
+
+  .error-text{color:var(--dest); font-size:12px; margin-top:6px; display:none;}
+  .error-text.show{display:block;}
+
+  .fine-print{
+    text-align:center; color:var(--paper-dimmer); font-size:11.5px; margin-top:18px; line-height:1.6;
+  }
+
+  .contact-footer{
+    text-align:center; margin-top:30px; padding-top:24px;
+    border-top:1px solid var(--line-soft);
+  }
+  .cf-name{font-size:13.5px; font-weight:600; color:var(--paper); margin-bottom:6px;}
+  .cf-line{font-size:13.5px; color:var(--paper-dim); display:flex; align-items:center; justify-content:center; gap:9px;}
+  .cf-line a{color:var(--paper-dim); text-decoration:none; transition:color .2s;}
+  .cf-line a:hover{color:var(--amber);}
+  .cf-dot{width:3px; height:3px; border-radius:50%; background:var(--line);}
+  .cf-addr{font-size:12px; color:var(--paper-dimmer); margin-top:6px;}
+
+  @media (max-width:420px){
+    .hero h1{font-size:27px;}
+    .option-grid{gap:7px;}
+    .veh-card svg{width:34px; height:20px;}
+    .field-row{grid-template-columns:1fr 1fr;}
+    .person-row{grid-template-columns:1fr 1fr auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <svg preserveAspectRatio="none" viewBox="0 0 400 800">
+    <path class="route-line" d="M -20 650 C 80 600, 60 420, 180 380 S 340 220, 300 60" />
+    <g class="dotgrid">
+      <!-- sparse dot grid -->
+    </g>
+  </svg>
+</div>
+
+<div class="shell">
+
+  <div class="brand">
+    <div class="brand-mark">
+      <span class="brand-initial">GMK</span>
+    </div>
+    <div>
+      <div class="brand-name">GMK Navagraha Travels</div>
+      <div class="brand-sub">Call Taxi Kumbakonam</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Plan your ride, we'll take it from here.</h1>
+    <p>Tell us your route and a few details — your booking request goes straight to Gopi on WhatsApp.</p>
+  </div>
+
+  <div class="route-progress">
+    <div class="track">
+      <div class="fill" id="progressFill"></div>
+      <div class="car" id="progressCar">
+        <svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14m-14 0a2 2 0 0 0-2 2v3h2m14-5a2 2 0 0 1 2 2v3h-2m-14 0a1.5 1.5 0 1 0 3 0m-3 0h11m0 0a1.5 1.5 0 1 0 3 0"/></svg>
+      </div>
+    </div>
+    <div class="stops" id="stopLabels">
+      <div class="stop">Route</div>
+      <div class="stop">Vehicle</div>
+      <div class="stop">Package</div>
+      <div class="stop">Details</div>
+      <div class="stop">Review</div>
+    </div>
+  </div>
+
+  <form class="wizard" id="wizard" autocomplete="off">
+
+    <!-- STEP 1: ROUTE -->
+    <section class="step active" data-step="1">
+      <h3 class="step-title">Where are you headed?</h3>
+      <p class="step-hint">Search any city or town — powered by OpenStreetMap.</p>
+
+      <div class="autocomplete route-field">
+        <span class="pin pickup"></span>
+        <input class="input" id="pickupInput" placeholder="Pickup city" />
+        <div class="suggestions" id="pickupSuggestions"></div>
+      </div>
+
+      <div class="route-connector">
+        <div class="dots"></div>
+        <div class="swap-btn" id="swapBtn" title="Swap pickup and destination">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 10l-4 4 4 4M3 14h13M17 4l4 4-4 4M21 8H8"/></svg>
+        </div>
+      </div>
+
+      <div class="autocomplete route-field">
+        <span class="pin dest"></span>
+        <input class="input" id="destInput" placeholder="Destination city" />
+        <div class="suggestions" id="destSuggestions"></div>
+      </div>
+      <div class="error-text" id="routeError">Please choose both a pickup and destination city.</div>
+
+      <div class="field-row">
+        <div>
+          <label class="field-label">Pickup date</label>
+          <input class="input no-pin" type="date" id="pickupDate" />
+        </div>
+        <div>
+          <label class="field-label">Pickup time</label>
+          <input class="input no-pin" type="time" id="pickupTime" />
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-primary" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: VEHICLE -->
+    <section class="step" data-step="2">
+      <h3 class="step-title">Choose your vehicle</h3>
+      <p class="step-hint">Pick the car type that fits your group.</p>
+
+      <div class="option-grid" id="vehicleGrid">
+        <div class="veh-card" data-value="Hatchback">
+          <svg viewBox="0 0 64 32" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L9 22 L13 12 L27 9 L38 9 L46 16 L60 18 L60 22 L56 22 M12 22 L48 22"/><circle cx="16" cy="24" r="3.4" fill="none"/><circle cx="49" cy="24" r="3.4" fill="none"/></svg>
+          <span class="vname">Hatchback</span>
+          <span class="vseats">4 seats</span>
+          <div class="radio-dot" style="margin:9px auto 0;"></div>
+        </div>
+        <div class="veh-card" data-value="Sedan">
+          <svg viewBox="0 0 64 32" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M3 22 L8 22 L11 11 L23 8 L34 8 L41 15 L61 15 L61 22 L57 22 M11 22 L53 22"/><circle cx="15" cy="24" r="3.4" fill="none"/><circle cx="50" cy="24" r="3.4" fill="none"/></svg>
+          <span class="vname">Sedan</span>
+          <span class="vseats">4 seats</span>
+          <div class="radio-dot" style="margin:9px auto 0;"></div>
+        </div>
+        <div class="veh-card" data-value="Mini">
+          <svg viewBox="0 0 64 32" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M6 21 L10 21 L13 10 L34 10 L40 21 L58 21 L58 17 L52 12 L34 10 M13 21 L46 21"/><circle cx="17" cy="23" r="3.4" fill="none"/><circle cx="47" cy="23" r="3.4" fill="none"/></svg>
+          <span class="vname">Mini / SUV</span>
+          <span class="vseats">6-7 seats</span>
+          <div class="radio-dot" style="margin:9px auto 0;"></div>
+        </div>
+      </div>
+      <div class="error-text" id="vehicleError">Please select a vehicle type.</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="tlabel">Air conditioning</div>
+          <div class="tsub" id="acSub">AC cab</div>
+        </div>
+        <div class="switch on" id="acSwitch"></div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost" data-back>Back</button>
+        <button type="button" class="btn btn-primary" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: PACKAGE -->
+    <section class="step" data-step="3">
+      <h3 class="step-title">Pick a package</h3>
+      <p class="step-hint">Choose what suits your trip best.</p>
+
+      <div class="pkg-list" id="pkgList">
+        <div class="pkg-card" data-value="Hourly">
+          <div>
+            <div class="pname">Hourly</div>
+            <div class="pdesc">Pay for the hours you need</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+        <div class="pkg-card" data-value="Half Day">
+          <div>
+            <div class="pname">Half day — 5 hours</div>
+            <div class="pdesc">Best for short local trips</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+        <div class="pkg-card" data-value="Full Day">
+          <div>
+            <div class="pname">Full day — 10 hours</div>
+            <div class="pdesc">Best for outstation trips</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+      <div class="error-text" id="pkgError">Please choose a package.</div>
+
+      <div class="hours-input" id="hourlyBox" style="display:none;">
+        <label class="field-label" style="margin:0;">How many hours?</label>
+        <div class="stepper">
+          <button type="button" data-step-target="hourlyVal" data-dir="-1">−</button>
+          <span class="sval" id="hourlyVal">4</span>
+          <button type="button" data-step-target="hourlyVal" data-dir="1">+</button>
+        </div>
+      </div>
+
+      <div class="hours-input">
+        <label class="field-label" style="margin:0;">Extra hours needed? <span style="color:var(--paper-dimmer); font-weight:400;">(optional)</span></label>
+        <div class="stepper">
+          <button type="button" data-step-target="extraVal" data-dir="-1">−</button>
+          <span class="sval" id="extraVal">0</span>
+          <button type="button" data-step-target="extraVal" data-dir="1">+</button>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost" data-back>Back</button>
+        <button type="button" class="btn btn-primary" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: PASSENGER DETAILS -->
+    <section class="step" data-step="4">
+      <h3 class="step-title">Your details</h3>
+      <p class="step-hint">So our team can confirm your booking.</p>
+
+      <div class="section-block">
+        <label class="field-label">Full name</label>
+        <input class="input no-pin" id="nameInput" placeholder="Your name" />
+        <div class="error-text" id="nameError">Please enter your name.</div>
+      </div>
+
+      <div class="section-block">
+        <label class="field-label">Mobile number</label>
+        <input class="input no-pin" id="mobileInput" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" />
+        <div class="error-text" id="mobileError">Please enter a valid 10-digit mobile number.</div>
+      </div>
+
+      <div class="section-block">
+        <label class="field-label">Number of persons</label>
+        <div id="personRows"></div>
+        <button type="button" class="add-link" id="addPerson">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add a person
+        </button>
+      </div>
+
+      <div class="section-block">
+        <label class="field-label">Traveling with children?</label>
+        <div id="childRows"></div>
+        <button type="button" class="add-link" id="addChild">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add a child's age
+        </button>
+      </div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost" data-back>Back</button>
+        <button type="button" class="btn btn-primary" data-next>Review booking</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: REVIEW -->
+    <section class="step" data-step="5">
+      <h3 class="step-title">Review your booking</h3>
+      <p class="step-hint">Check the details, then send it to us on WhatsApp.</p>
+
+      <div id="reviewContent"></div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost" data-back>Back</button>
+        <button type="button" class="btn btn-wa" id="submitBtn">
+          <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.699 4.61 1.902 6.475L4 29l7.706-1.87A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm6.965 17.1c-.297.836-1.469 1.53-2.406 1.727-.639.135-1.474.242-4.285-.92-3.594-1.487-5.906-5.14-6.086-5.379-.18-.238-1.462-1.945-1.462-3.71 0-1.765.926-2.633 1.254-2.996.328-.363.716-.453.955-.453.238 0 .478.002.687.013.219.011.514-.083.804.613.297.715 1.007 2.469 1.095 2.648.089.18.148.39.03.629-.12.238-.18.39-.359.6-.18.21-.377.469-.538.63-.18.179-.367.373-.157.732.209.36.93 1.536 1.998 2.489 1.372 1.224 2.53 1.603 2.89 1.783.359.18.568.15.777-.09.209-.24.897-1.049 1.136-1.409.24-.36.478-.3.807-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.207 1.705z"/></svg>
+          Send booking on WhatsApp
+        </button>
+      </div>
+      <p class="fine-print">Tapping send opens WhatsApp with your booking details pre-filled. Nothing is booked until our team confirms.</p>
+    </section>
+
+  </form>
+
+  <div class="contact-footer">
+    <div class="cf-name">Gopi · GMK Navagraha Travels</div>
+    <div class="cf-line">
+      <a href="tel:+919791979795">97919 79795</a>
+      <span class="cf-dot"></span>
+      <a href="tel:+919790505828">97905 05828</a>
+    </div>
+    <div class="cf-addr">Kumbakonam - 612001, Tamil Nadu, India</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ====== CONFIGURATION ======
+     Business WhatsApp number in international format, no '+',
+     spaces, or leading zeros. Currently set to Gopi's primary
+     number (97919 79795). To use the second number
+     (97905 05828) instead, swap the digits below.               */
+  const WHATSAPP_NUMBER = "919791979795";
+
+  /* ====== STATE ====== */
+  const state = {
+    step: 1,
+    pickup: null,
+    destination: null,
+    date: "",
+    time: "",
+    vehicle: null,
+    ac: true,
+    package: null,
+    hourlyHours: 4,
+    extraHours: 0,
+    name: "",
+    mobile: "",
+    persons: [],
+    children: []
+  };
+
+  const totalSteps = 5;
+  const stepLabels = ["Route","Vehicle","Package","Details","Review"];
+
+  /* ====== ELEMENTS ====== */
+  const wizard = document.getElementById("wizard");
+  const steps = Array.from(document.querySelectorAll(".step"));
+  const progressFill = document.getElementById("progressFill");
+  const progressCar = document.getElementById("progressCar");
+  const stopEls = document.querySelectorAll(".stop");
+
+  function updateProgress(){
+    const pct = ((state.step - 1) / (totalSteps - 1)) * 100;
+    progressFill.style.width = pct + "%";
+    progressCar.style.left = pct + "%";
+    stopEls.forEach((el, i) => {
+      el.classList.remove("active","done");
+      if (i + 1 < state.step) el.classList.add("done");
+      else if (i + 1 === state.step) el.classList.add("active");
+    });
+  }
+
+  function goToStep(n, direction){
+    steps.forEach(s => {
+      s.classList.remove("active","back-anim");
+      if (parseInt(s.dataset.step,10) === n){
+        if (direction === "back") s.classList.add("back-anim");
+        s.classList.add("active");
+      }
+    });
+    state.step = n;
+    updateProgress();
+    if (n === 5) renderReview();
+    window.scrollTo({top: wizard.offsetTop - 20, behavior:"smooth"});
+  }
+
+  function clearError(id){
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("show");
+  }
+  function showError(id){
+    const el = document.getElementById(id);
+    if (el) el.classList.add("show");
+  }
+  function flashInvalid(el){
+    el.classList.add("invalid");
+    setTimeout(()=> el.classList.remove("invalid"), 350);
+  }
+
+  /* ====== CITY AUTOCOMPLETE (OpenStreetMap Nominatim) ====== */
+  function setupAutocomplete(inputEl, boxEl, onSelect){
+    let debounceTimer = null;
+    let controller = null;
+    let items = [];
+    let highlighted = -1;
+
+    function closeBox(){
+      boxEl.classList.remove("open");
+      boxEl.innerHTML = "";
+      highlighted = -1;
+    }
+
+    function renderItems(list){
+      items = list;
+      if (!list.length){
+        boxEl.innerHTML = '<div class="suggestion-empty">No matching places found</div>';
+        boxEl.classList.add("open");
+        return;
+      }
+      boxEl.innerHTML = list.map((place, i) => {
+        const main = place.display_name.split(",")[0];
+        const rest = place.display_name.split(",").slice(1,3).join(",").trim();
+        return `<div class="suggestion-item" data-idx="${i}">
+                  <span class="place-main">${main}</span>${rest ? ", " + rest : ""}
+                </div>`;
+      }).join("");
+      boxEl.classList.add("open");
+      Array.from(boxEl.querySelectorAll(".suggestion-item")).forEach(el => {
+        el.addEventListener("click", () => {
+          const idx = parseInt(el.dataset.idx,10);
+          selectItem(items[idx]);
+        });
+      });
+    }
+
+    function selectItem(place){
+      const label = place.display_name.split(",").slice(0,2).join(",").trim();
+      inputEl.value = label;
+      onSelect(label);
+      closeBox();
+    }
+
+    inputEl.addEventListener("input", () => {
+      const q = inputEl.value.trim();
+      onSelect(null); // invalidate until re-selected or free-typed
+      clearTimeout(debounceTimer);
+      if (q.length < 3){ closeBox(); return; }
+      boxEl.innerHTML = '<div class="suggestion-loading">Searching cities…</div>';
+      boxEl.classList.add("open");
+      debounceTimer = setTimeout(async () => {
+        try{
+          if (controller) controller.abort();
+          controller = new AbortController();
+          const url = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q=" + encodeURIComponent(q);
+          const res = await fetch(url, { signal: controller.signal, headers: { "Accept-Language": "en" } });
+          const data = await res.json();
+          renderItems(data);
+        }catch(err){
+          if (err.name !== "AbortError"){
+            boxEl.innerHTML = '<div class="suggestion-empty">Couldn\'t reach the map service. Type your city and continue.</div>';
+            boxEl.classList.add("open");
+          }
+        }
+      }, 400);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      const optionsEls = Array.from(boxEl.querySelectorAll(".suggestion-item"));
+      if (!optionsEls.length) return;
+      if (e.key === "ArrowDown"){
+        e.preventDefault();
+        highlighted = Math.min(highlighted + 1, optionsEls.length - 1);
+        optionsEls.forEach((el,i)=>el.classList.toggle("hi", i===highlighted));
+      } else if (e.key === "ArrowUp"){
+        e.preventDefault();
+        highlighted = Math.max(highlighted - 1, 0);
+        optionsEls.forEach((el,i)=>el.classList.toggle("hi", i===highlighted));
+      } else if (e.key === "Enter"){
+        e.preventDefault();
+        if (highlighted >= 0 && items[highlighted]) selectItem(items[highlighted]);
+      } else if (e.key === "Escape"){
+        closeBox();
+      }
+    });
+
+    inputEl.addEventListener("blur", () => {
+      // allow click on suggestion to register before closing; also accept free text
+      setTimeout(() => {
+        closeBox();
+        if (inputEl.value.trim().length >= 2) onSelect(inputEl.value.trim());
+      }, 150);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!boxEl.contains(e.target) && e.target !== inputEl) closeBox();
+    });
+  }
+
+  const pickupInput = document.getElementById("pickupInput");
+  const destInput = document.getElementById("destInput");
+
+  setupAutocomplete(pickupInput, document.getElementById("pickupSuggestions"), (val) => { state.pickup = val; });
+  setupAutocomplete(destInput, document.getElementById("destSuggestions"), (val) => { state.destination = val; });
+
+  document.getElementById("swapBtn").addEventListener("click", function(){
+    this.classList.toggle("spun");
+    const pv = pickupInput.value, dv = destInput.value;
+    pickupInput.value = dv; destInput.value = pv;
+    const ps = state.pickup, ds = state.destination;
+    state.pickup = ds; state.destination = ps;
+  });
+
+  /* ====== STEP 1 VALIDATION ====== */
+  function validateStep1(){
+    let ok = true;
+    if (!pickupInput.value.trim() || !destInput.value.trim()){
+      showError("routeError"); ok = false;
+      if (!pickupInput.value.trim()) flashInvalid(pickupInput);
+      if (!destInput.value.trim()) flashInvalid(destInput);
+    } else {
+      clearError("routeError");
+      if (!state.pickup) state.pickup = pickupInput.value.trim();
+      if (!state.destination) state.destination = destInput.value.trim();
+    }
+    state.date = document.getElementById("pickupDate").value;
+    state.time = document.getElementById("pickupTime").value;
+    return ok;
+  }
+
+  /* ====== STEP 2: VEHICLE + AC ====== */
+  const vehicleGrid = document.getElementById("vehicleGrid");
+  vehicleGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".veh-card");
+    if (!card) return;
+    vehicleGrid.querySelectorAll(".veh-card").forEach(c => c.classList.remove("sel"));
+    card.classList.add("sel");
+    state.vehicle = card.dataset.value;
+    clearError("vehicleError");
+  });
+
+  const acSwitch = document.getElementById("acSwitch");
+  const acSub = document.getElementById("acSub");
+  acSwitch.addEventListener("click", () => {
+    state.ac = !state.ac;
+    acSwitch.classList.toggle("on", state.ac);
+    acSub.textContent = state.ac ? "AC cab" : "Non-AC cab";
+  });
+
+  function validateStep2(){
+    if (!state.vehicle){ showError("vehicleError"); return false; }
+    clearError("vehicleError");
+    return true;
+  }
+
+  /* ====== STEP 3: PACKAGE ====== */
+  const pkgList = document.getElementById("pkgList");
+  const hourlyBox = document.getElementById("hourlyBox");
+  pkgList.addEventListener("click", (e) => {
+    const card = e.target.closest(".pkg-card");
+    if (!card) return;
+    pkgList.querySelectorAll(".pkg-card").forEach(c => c.classList.remove("sel"));
+    card.classList.add("sel");
+    state.package = card.dataset.value;
+    hourlyBox.style.display = state.package === "Hourly" ? "block" : "none";
+    clearError("pkgError");
+  });
+
+  document.querySelectorAll(".stepper button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.stepTarget;
+      const dir = parseInt(btn.dataset.dir,10);
+      const el = document.getElementById(targetId);
+      let val = parseInt(el.textContent,10) + dir;
+      const min = targetId === "hourlyVal" ? 1 : 0;
+      const max = targetId === "hourlyVal" ? 12 : 8;
+      val = Math.max(min, Math.min(max, val));
+      el.textContent = val;
+      if (targetId === "hourlyVal") state.hourlyHours = val;
+      if (targetId === "extraVal") state.extraHours = val;
+    });
+  });
+
+  function validateStep3(){
+    if (!state.package){ showError("pkgError"); return false; }
+    clearError("pkgError");
+    return true;
+  }
+
+  /* ====== STEP 4: PASSENGER DETAILS ====== */
+  const personRows = document.getElementById("personRows");
+  const childRows = document.getElementById("childRows");
+  let personCounter = 0, childCounter = 0;
+
+  function addPersonRow(){
+    personCounter++;
+    const id = "p" + personCounter;
+    const row = document.createElement("div");
+    row.className = "person-row";
+    row.dataset.id = id;
+    row.innerHTML = `
+      <select class="select">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      <input class="input no-pin" type="number" min="1" max="110" placeholder="Age" />
+      <button type="button" class="remove-btn" title="Remove">×</button>
+    `;
+    personRows.appendChild(row);
+    row.querySelector(".remove-btn").addEventListener("click", () => row.remove());
+  }
+
+  function addChildRow(){
+    childCounter++;
+    const id = "c" + childCounter;
+    const row = document.createElement("div");
+    row.className = "child-row";
+    row.dataset.id = id;
+    row.innerHTML = `
+      <input class="input no-pin" type="number" min="0" max="17" placeholder="Child's age" />
+      <button type="button" class="remove-btn" title="Remove">×</button>
+    `;
+    childRows.appendChild(row);
+    row.querySelector(".remove-btn").addEventListener("click", () => row.remove());
+  }
+
+  document.getElementById("addPerson").addEventListener("click", addPersonRow);
+  document.getElementById("addChild").addEventListener("click", addChildRow);
+  addPersonRow(); // start with one adult by default
+
+  const nameInput = document.getElementById("nameInput");
+  const mobileInput = document.getElementById("mobileInput");
+  mobileInput.addEventListener("input", () => {
+    mobileInput.value = mobileInput.value.replace(/\D/g,"").slice(0,10);
+  });
+
+  function validateStep4(){
+    let ok = true;
+    if (!nameInput.value.trim()){ showError("nameError"); flashInvalid(nameInput); ok = false; }
+    else clearError("nameError");
+
+    if (!/^\d{10}$/.test(mobileInput.value.trim())){ showError("mobileError"); flashInvalid(mobileInput); ok = false; }
+    else clearError("mobileError");
+
+    if (ok){
+      state.name = nameInput.value.trim();
+      state.mobile = mobileInput.value.trim();
+      state.persons = Array.from(personRows.children).map(row => ({
+        gender: row.querySelector("select").value,
+        age: row.querySelector("input").value.trim() || "—"
+      }));
+      state.children = Array.from(childRows.children).map(row => ({
+        age: row.querySelector("input").value.trim() || "—"
+      }));
+    }
+    return ok;
+  }
+
+  /* ====== STEP 5: REVIEW ====== */
+  function renderReview(){
+    const veh = state.vehicle ? `${state.vehicle} · ${state.ac ? "AC" : "Non-AC"}` : "—";
+    let pkgLine = state.package === "Hourly" ? `Hourly · ${state.hourlyHours} hrs`
+                : state.package === "Half Day" ? "Half day · 5 hrs"
+                : state.package === "Full Day" ? "Full day · 10 hrs"
+                : "—";
+    if (state.extraHours > 0) pkgLine += ` + ${state.extraHours} extra hr${state.extraHours>1?"s":""}`;
+
+    const personsHtml = state.persons.length
+      ? state.persons.map((p,i)=>`<div class="review-line"><span>Person ${i+1}</span><span>${p.gender}, age ${p.age}</span></div>`).join("")
+      : `<div class="review-line"><span>Persons</span><span>—</span></div>`;
+
+    const childrenHtml = state.children.length
+      ? state.children.map((c,i)=>`<div class="review-line"><span>Child ${i+1}</span><span>Age ${c.age}</span></div>`).join("")
+      : "";
+
+    document.getElementById("reviewContent").innerHTML = `
+      <div class="review-group">
+        <h4>Route <span class="edit" data-goto="1">Edit</span></h4>
+        <div class="review-line"><span>Pickup</span><span>${state.pickup || "—"}</span></div>
+        <div class="review-line"><span>Destination</span><span>${state.destination || "—"}</span></div>
+        <div class="review-line"><span>Date</span><span>${state.date || "Not set"}</span></div>
+        <div class="review-line"><span>Time</span><span>${state.time || "Not set"}</span></div>
+      </div>
+      <div class="review-group">
+        <h4>Vehicle & package <span class="edit" data-goto="2">Edit</span></h4>
+        <div class="review-line"><span>Vehicle</span><span>${veh}</span></div>
+        <div class="review-line"><span>Package</span><span>${pkgLine}</span></div>
+      </div>
+      <div class="review-group">
+        <h4>Passenger details <span class="edit" data-goto="4">Edit</span></h4>
+        <div class="review-line"><span>Name</span><span>${state.name || "—"}</span></div>
+        <div class="review-line"><span>Mobile</span><span>${state.mobile || "—"}</span></div>
+        ${personsHtml}
+        ${childrenHtml}
+      </div>
+    `;
+    document.querySelectorAll("[data-goto]").forEach(el => {
+      el.addEventListener("click", () => goToStep(parseInt(el.dataset.goto,10), "back"));
+    });
+  }
+
+  /* ====== NAVIGATION ====== */
+  wizard.addEventListener("click", (e) => {
+    if (e.target.matches("[data-next]")){
+      const n = state.step;
+      let ok = true;
+      if (n === 1) ok = validateStep1();
+      if (n === 2) ok = validateStep2();
+      if (n === 3) ok = validateStep3();
+      if (n === 4) ok = validateStep4();
+      if (ok) goToStep(Math.min(n + 1, totalSteps), "fwd");
+    }
+    if (e.target.matches("[data-back]")){
+      goToStep(Math.max(state.step - 1, 1), "back");
+    }
+  });
+
+  /* ====== SUBMIT TO WHATSAPP ====== */
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    const lines = [];
+    lines.push("New cab booking request");
+    lines.push("");
+    lines.push(`Pickup: ${state.pickup || "—"}`);
+    lines.push(`Destination: ${state.destination || "—"}`);
+    lines.push(`Date: ${state.date || "Not set"}`);
+    lines.push(`Time: ${state.time || "Not set"}`);
+    lines.push("");
+    lines.push(`Vehicle: ${state.vehicle || "—"} (${state.ac ? "AC" : "Non-AC"})`);
+    let pkgLine = state.package === "Hourly" ? `Hourly - ${state.hourlyHours} hours`
+                : state.package === "Half Day" ? "Half Day - 5 hours"
+                : state.package === "Full Day" ? "Full Day - 10 hours"
+                : "—";
+    if (state.extraHours > 0) pkgLine += ` + ${state.extraHours} extra hour(s)`;
+    lines.push(`Package: ${pkgLine}`);
+    lines.push("");
+    lines.push("Passenger details");
+    lines.push(`Name: ${state.name}`);
+    lines.push(`Mobile: ${state.mobile}`);
+    lines.push(`No. of persons: ${state.persons.length}`);
+    state.persons.forEach((p,i) => lines.push(`  ${i+1}. ${p.gender}, age ${p.age}`));
+    if (state.children.length){
+      lines.push(`Children: ${state.children.length}`);
+      state.children.forEach((c,i) => lines.push(`  ${i+1}. Age ${c.age}`));
+    }
+
+    const text = encodeURIComponent(lines.join("\n"));
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    window.open(url, "_blank");
+  });
+
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
