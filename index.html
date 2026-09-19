@@ -6,26 +6,26 @@
 <title>GMK Navagraha Travels — Call Taxi Kumbakonam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ============ TOKENS ============ */
   :root{
-    --ink:#0F1115;
-    --ink-2:#14171F;
-    --surface:#181B23;
-    --surface-2:#1F232D;
-    --line:#2A2E38;
-    --line-soft:#22252F;
-    --paper:#EDEBE4;
-    --paper-dim:#A7A9B4;
-    --paper-dimmer:#71737E;
-    --amber:#FFB100;
-    --amber-dim:#4A3A12;
-    --go:#35D07F;
-    --go-dim:#123425;
-    --dest:#FF6B57;
-    --dest-dim:#3A1C17;
-    --danger:#FF6B57;
+    --ink:#F4EAD9;
+    --ink-2:#EFE1C7;
+    --surface:#FBF6EC;
+    --surface-2:#F0E4CC;
+    --line:#DCC9A3;
+    --line-soft:#E9DDC0;
+    --paper:#3A2A1E;
+    --paper-dim:#6B5642;
+    --paper-dimmer:#8A7157;
+    --amber:#B5651D;
+    --amber-dim:#F0DCC4;
+    --go:#3E7A44;
+    --go-dim:#E1EEDF;
+    --dest:#7A2E2E;
+    --dest-dim:#F0D9D4;
+    --danger:#8C3434;
     --radius-lg:28px;
     --radius-md:14px;
     --radius-sm:9px;
@@ -43,7 +43,7 @@
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  h1,h2,h3,.display{font-family:'Fraunces',serif; font-optical-sizing:auto;}
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
@@ -58,31 +58,6 @@
     background-image:var(--bg-photo-url);
     background-size:cover;
     background-position:center 15%;
-    filter:grayscale(20%) contrast(1.05) brightness(.85);
-    opacity:.5;
-  }
-  .backdrop .bg-overlay{
-    position:absolute; inset:0;
-    background:linear-gradient(180deg,
-      rgba(15,17,21,.35) 0%,
-      rgba(15,17,21,.88) 46%,
-      rgba(15,17,21,.99) 78%,
-      var(--ink) 100%);
-  }
-  .backdrop svg{position:absolute; width:100%; height:100%;}
-  .backdrop .dotgrid circle{fill:#262A34;}
-  .backdrop .route-line{
-    fill:none; stroke:#242833; stroke-width:2; stroke-dasharray:3 10; stroke-linecap:round;
-  }
-  .backdrop .glow{
-    position:absolute; width:640px; height:640px; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,177,0,0.10), transparent 65%);
-    top:-220px; right:-180px; filter:blur(10px);
-  }
-  .backdrop .glow2{
-    position:absolute; width:560px; height:560px; border-radius:50%;
-    background:radial-gradient(circle, rgba(53,208,127,0.08), transparent 65%);
-    bottom:-200px; left:-160px; filter:blur(10px);
   }
 
   /* ============ SHELL ============ */
@@ -96,25 +71,25 @@
   }
   .brand-mark{
     width:34px; height:34px; border-radius:10px;
-    background:linear-gradient(135deg, var(--amber), #ff8a3d);
+    background:linear-gradient(135deg, var(--amber), var(--dest));
     display:flex; align-items:center; justify-content:center;
     flex-shrink:0;
   }
   .brand-mark svg{width:18px; height:18px;}
   .brand-mark .brand-initial{
-    font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700;
-    color:#1A1200; letter-spacing:.01em;
+    font-family:'Fraunces',serif; font-size:11px; font-weight:700;
+    color:var(--surface); letter-spacing:.01em;
   }
-  .brand-name{font-weight:600; font-size:17px; letter-spacing:.01em;}
-  .brand-sub{color:var(--paper-dimmer); font-size:12.5px; margin-top:1px;}
+  .brand-name{font-weight:600; font-size:17px; letter-spacing:.01em; color:#FFFFFF;}
+  .brand-sub{color:rgba(255,255,255,.8); font-size:12.5px; margin-top:1px;}
 
   .hero{text-align:center;}
   .hero h1{
     font-size:34px; line-height:1.15; font-weight:700; margin:0 0 10px;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.01em; color:#FFFFFF;
   }
   .hero p{
-    color:var(--paper-dim); font-size:15px; line-height:1.55; margin:0 auto 32px;
+    color:rgba(255,255,255,.85); font-size:15px; line-height:1.55; margin:0 auto 32px;
     max-width:40ch;
   }
 
@@ -128,7 +103,7 @@
   }
   .route-progress .fill{
     position:absolute; left:0; top:0; height:100%;
-    background:linear-gradient(90deg, var(--go), var(--amber));
+    background:var(--amber);
     border-radius:2px;
     width:0%;
     transition:width .55s var(--ease);
@@ -147,11 +122,10 @@
     display:flex; justify-content:space-between; margin-top:10px;
   }
   .route-progress .stop{
-    font-size:11px; color:var(--paper-dimmer); text-align:center; flex:1;
+    font-size:11px; color:rgba(255,255,255,.6); text-align:center; flex:1;
     transition:color .3s;
   }
-  .route-progress .stop.active{color:var(--paper); font-weight:600;}
-  .route-progress .stop.done{color:var(--go);}
+  .route-progress .stop.active, .route-progress .stop.done{color:#FFFFFF; font-weight:600;}
 
   /* ============ CARD ============ */
   .wizard{
@@ -212,7 +186,7 @@
   .input.no-pin{padding-left:14px;}
   .input::placeholder{color:var(--paper-dimmer);}
   .input:focus, .select:focus, textarea:focus{
-    border-color:var(--amber); background:#20242E;
+    border-color:var(--amber); background:#FBF6EC;
   }
   .input.invalid, .select.invalid{
     border-color:var(--dest);
@@ -239,7 +213,7 @@
     cursor:pointer; flex-shrink:0;
     transition:transform .3s var(--ease), border-color .2s, background .2s;
   }
-  .swap-btn:hover{border-color:var(--amber); background:#20242E;}
+  .swap-btn:hover{border-color:var(--amber); background:#FBF6EC;}
   .swap-btn svg{width:16px; height:16px; stroke:var(--paper-dim); transition:transform .4s var(--ease);}
   .swap-btn.spun svg{transform:rotate(180deg);}
 
@@ -260,7 +234,7 @@
     transition:background .15s;
   }
   .suggestion-item:last-child{border-bottom:none;}
-  .suggestion-item:hover, .suggestion-item.hi{background:#262B36; color:var(--paper);}
+  .suggestion-item:hover, .suggestion-item.hi{background:#EFE1C7; color:var(--paper);}
   .suggestion-item .place-main{color:var(--paper); font-weight:500;}
   .suggestion-loading, .suggestion-empty{
     padding:11px 14px; font-size:13px; color:var(--paper-dimmer);
@@ -277,7 +251,7 @@
     transition:border-color .2s var(--ease), transform .2s var(--ease), background .2s;
   }
   .veh-card:hover{transform:translateY(-2px);}
-  .veh-card.sel{border-color:var(--amber); background:#221D10;}
+  .veh-card.sel{border-color:var(--amber); background:var(--amber-dim);}
   .veh-card svg{width:44px; height:26px; margin-bottom:9px; stroke:var(--paper-dim); transition:stroke .2s;}
   .veh-card.sel svg{stroke:var(--amber);}
   .veh-card .vname{font-size:13.5px; font-weight:600; display:block;}
@@ -297,10 +271,11 @@
   }
   .switch::after{
     content:""; position:absolute; top:3px; left:3px;
-    width:21px; height:21px; border-radius:50%; background:var(--paper);
+    width:21px; height:21px; border-radius:50%; background:var(--surface);
+    box-shadow:0 1px 3px rgba(58,42,30,.25);
     transition:transform .25s var(--ease);
   }
-  .switch.on{background:var(--go);}
+  .switch.on{background:var(--amber);}
   .switch.on::after{transform:translateX(21px);}
 
   /* ============ PACKAGE CARDS ============ */
@@ -311,7 +286,7 @@
     border-radius:var(--radius-md); padding:15px 16px; cursor:pointer;
     transition:border-color .2s, background .2s;
   }
-  .pkg-card.sel{border-color:var(--amber); background:#221D10;}
+  .pkg-card.sel{border-color:var(--amber); background:var(--amber-dim);}
   .pkg-card .pname{font-size:14.5px; font-weight:600;}
   .pkg-card .pdesc{font-size:12px; color:var(--paper-dimmer); margin-top:2px;}
   .radio-dot{
@@ -394,10 +369,10 @@
   }
   .btn:active{transform:scale(.98);}
   .btn-primary{
-    background:linear-gradient(135deg, var(--amber), #ff8a3d); color:#1A1200;
-    box-shadow:0 10px 24px rgba(255,177,0,.18);
+    background:linear-gradient(135deg, var(--amber), var(--dest)); color:var(--surface);
+    box-shadow:0 10px 24px rgba(181,101,29,.22);
   }
-  .btn-primary:hover{filter:brightness(1.06); box-shadow:0 12px 28px rgba(255,177,0,.26);}
+  .btn-primary:hover{filter:brightness(1.06); box-shadow:0 12px 28px rgba(181,101,29,.3);}
   .btn-ghost{
     background:transparent; border:1.5px solid var(--line); color:var(--paper-dim);
     flex:0 0 110px;
@@ -420,10 +395,29 @@
     text-align:center; margin-top:30px; padding-top:24px;
     border-top:1px solid var(--line-soft);
   }
-  .cf-name{font-size:13.5px; font-weight:600; color:var(--paper); margin-bottom:6px;}
-  .cf-name a{color:var(--paper); text-decoration:none; transition:color .2s;}
+  .cf-name{font-size:13.5px; font-weight:600; color:#FFFFFF; margin-bottom:6px;}
+  .cf-name a{color:#FFFFFF; text-decoration:none; transition:color .2s;}
   .cf-name a:hover{color:var(--amber);}
-  .cf-addr{font-size:12px; color:var(--paper-dimmer); margin-top:6px;}
+  .cf-addr{font-size:12px; color:rgba(255,255,255,.7); margin-top:6px;}
+
+  /* ============ FLOATING CALL / WHATSAPP BUTTONS ============ */
+  .float-actions{
+    position:fixed; right:18px; bottom:26px; z-index:50;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .float-btn{
+    width:54px; height:54px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; text-decoration:none;
+    box-shadow:0 10px 24px rgba(58,42,30,.28);
+    transition:transform .2s var(--ease), box-shadow .2s;
+  }
+  .float-btn:hover{transform:translateY(-3px) scale(1.05);}
+  .float-btn:active{transform:scale(.94);}
+  .float-btn svg{width:24px; height:24px;}
+  .float-call{background:linear-gradient(135deg,#25D366,#128C7E);}
+  .float-wa{background:linear-gradient(135deg,#25D366,#128C7E);}
+  .float-wa svg{width:26px; height:26px; fill:#fff;}
 
   @media (max-width:420px){
     .hero h1{font-size:27px;}
@@ -431,6 +425,8 @@
     .veh-card svg{width:34px; height:20px;}
     .field-row{grid-template-columns:1fr 1fr;}
     .person-row{grid-template-columns:1fr 1fr auto;}
+    .float-actions{right:14px; bottom:18px; gap:12px;}
+    .float-btn{width:48px; height:48px;}
   }
 </style>
 </head>
@@ -438,15 +434,6 @@
 
 <div class="backdrop">
   <div class="bg-photo"></div>
-  <div class="bg-overlay"></div>
-  <div class="glow"></div>
-  <div class="glow2"></div>
-  <svg preserveAspectRatio="none" viewBox="0 0 400 800">
-    <path class="route-line" d="M -20 650 C 80 600, 60 420, 180 380 S 340 220, 300 60" />
-    <g class="dotgrid">
-      <!-- sparse dot grid -->
-    </g>
-  </svg>
 </div>
 
 <div class="shell">
@@ -684,6 +671,15 @@
     <div class="cf-name">Gopi · <a href="tel:+919791979795">97919 79795</a></div>
     <div class="cf-addr">Kumbakonam - 612001, Tamil Nadu, India</div>
   </div>
+</div>
+
+<div class="float-actions">
+  <a class="float-btn float-call" href="tel:+919791979795" title="Call Gopi" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <a class="float-btn float-wa" href="https://wa.me/919791979795" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.699 4.61 1.902 6.475L4 29l7.706-1.87A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm6.965 17.1c-.297.836-1.469 1.53-2.406 1.727-.639.135-1.474.242-4.285-.92-3.594-1.487-5.906-5.14-6.086-5.379-.18-.238-1.462-1.945-1.462-3.71 0-1.765.926-2.633 1.254-2.996.328-.363.716-.453.955-.453.238 0 .478.002.687.013.219.011.514-.083.804.613.297.715 1.007 2.469 1.095 2.648.089.18.148.39.03.629-.12.238-.18.39-.359.6-.18.21-.377.469-.538.63-.18.179-.367.373-.157.732.209.36.93 1.536 1.998 2.489 1.372 1.224 2.53 1.603 2.89 1.783.359.18.568.15.777-.09.209-.24.897-1.049 1.136-1.409.24-.36.478-.3.807-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.207 1.705z"/></svg>
+  </a>
 </div>
 
 <script>
